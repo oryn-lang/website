@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Oryn is a tiny, embeddable programming language." />
+    <title>Oryn — a tiny, embeddable language.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/open-props@1.7.15/open-props.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="page-shell">
+      <div class="content-layout">
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">Oryn</h1>
+          <p class="intro"><strong>→</strong> An experimental, embeddable programming language with static typing. It explores a small syntax, value-oriented semantics, and explicit handling of optional values and errors.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://oryn-lang.github.io/oryn/">read the book <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="https://github.com/oryn-lang/oryn">browse the source <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section class="sample" aria-label="Example Oryn code">
+          <pre><code><span class="syntax-keyword">trait</span> <span class="syntax-type">Living</span>(health: <span class="syntax-type">Int</span>) {
+    alive(.) -> <span class="syntax-type">Bool</span> {
+        <- .health > <span class="syntax-number">0</span>;
+    }
+
+    damage(~., amount: <span class="syntax-type">Int</span>) {
+        .health -= amount;
+    }
+}
+
+<span class="syntax-keyword">struct</span> <span class="syntax-type">Player</span>: <span class="syntax-type">Living</span> {
+    name: <span class="syntax-type">Str</span>,
+    health: <span class="syntax-type">Int</span>,
+    title: <span class="syntax-type">Str</span>?,
+}
+
+player :~ <span class="syntax-type">Player</span> {
+    name: <span class="syntax-string">"Alice"</span>,
+    health: <span class="syntax-number">100</span>,
+    title: <span class="syntax-type">Option</span>.None,
+};
+
+player.damage(<span class="syntax-number">20</span>);
+
+<span class="syntax-keyword">match</span> player.title {
+    <span class="syntax-type">Option</span>.Some(title) -> print(title),
+    <span class="syntax-type">Option</span>.None -> print(player.name),
+}</code></pre>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

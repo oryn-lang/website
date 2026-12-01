@@ -1,0 +1,170 @@
+@import "https://unpkg.com/open-props@1.7.15/normalize.min.css";
+
+:where(html) {
+  --ink: #111;
+  --muted: #666;
+  --paper: #fff;
+  --line: #ddd;
+  --accent: #fff;
+  --code: #111;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", var(--font-sans);
+}
+
+:where(body) {
+  min-block-size: 100vh;
+  margin: 0;
+  background: linear-gradient(to right, var(--paper) 0 50%, var(--code) 50% 100%);
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  inline-size: calc(100% - 3rem);
+  max-inline-size: 54rem;
+  min-block-size: 100vh;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(5rem, 12vw, 8rem);
+}
+
+.hero {
+  min-inline-size: 0;
+}
+
+h1 {
+  max-inline-size: 10ch;
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.92;
+}
+
+h1 em {
+  color: var(--ink);
+  font-style: normal;
+}
+
+.intro {
+  max-inline-size: 31rem;
+  margin-block: 2rem 2.5rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.button-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  border-color: var(--ink);
+  background: #333;
+}
+
+.button-quiet {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.button-quiet:hover,
+.button-quiet:focus-visible {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.sample {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-inline-start: clamp(1.5rem, 4vw, 4rem);
+  color: #fff;
+}
+
+pre {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #eee;
+  font: 0.82rem/1.75 "DM Mono", var(--font-mono);
+}
+
+.syntax-keyword {
+  color: var(--accent);
+}
+
+.syntax-type {
+  color: #bbb;
+}
+
+.syntax-string {
+  color: #ccc;
+}
+
+.syntax-number {
+  color: #aaa;
+}
+
+@media (max-width: 35rem) {
+  :where(body) {
+    background: var(--paper);
+  }
+
+  .page-shell {
+    inline-size: calc(100% - 2rem);
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    padding-block: 5rem;
+  }
+
+  .sample {
+    margin-left: 0;
+    padding: 1.25rem;
+    background: var(--code);
+  }
+
+  pre {
+    padding: 0;
+  }
+
+}
