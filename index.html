@@ -25,34 +25,25 @@
         </section>
 
         <section class="sample" aria-label="Example Oryn code">
-          <pre><code><span class="syntax-keyword">trait</span> <span class="syntax-type">Living</span>(health: <span class="syntax-type">Int</span>) {
-    alive(.) -> <span class="syntax-type">Bool</span> {
-        <- .health > <span class="syntax-number">0</span>;
-    }
+          <pre><code><span class="syntax-type">Living</span> :: [
+    health: <span class="syntax-type">Int</span>;
 
-    damage(~., amount: <span class="syntax-type">Int</span>) {
-        .health -= amount;
+    alive(.) -&gt; <span class="syntax-type">Bool</span> {
+        &lt;- .health &gt; <span class="syntax-number">0</span>;
     }
-}
+]
 
-<span class="syntax-keyword">struct</span> <span class="syntax-type">Player</span>: <span class="syntax-type">Living</span> {
+<span class="syntax-type">Player</span> :: {
     name: <span class="syntax-type">Str</span>,
-    health: <span class="syntax-type">Int</span>,
-    title: <span class="syntax-type">Str</span>?,
 }
 
-player :~ <span class="syntax-type">Player</span> {
-    name: <span class="syntax-string">"Alice"</span>,
-    health: <span class="syntax-number">100</span>,
-    title: <span class="syntax-type">Option</span>.None,
-};
+<span class="syntax-type">Player</span> + <span class="syntax-type">Living</span> []
 
-player.damage(<span class="syntax-number">20</span>);
+player :~ <span class="syntax-type">Player</span> { name: <span class="syntax-string">"Alice"</span>, health: <span class="syntax-number">100</span> };
+print(player.alive()); // true
 
-<span class="syntax-keyword">match</span> player.title {
-    <span class="syntax-type">Option</span>.Some(title) -> print(title),
-    <span class="syntax-type">Option</span>.None -> print(player.name),
-}</code></pre>
+player.health = player.health - <span class="syntax-number">100</span>;
+print(player.alive()); // false</code></pre>
         </section>
       </div>
     </main>

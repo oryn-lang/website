@@ -109,6 +109,7 @@ h1 em {
   box-sizing: border-box;
   min-inline-size: 0;
   padding-inline-start: clamp(1.5rem, 4vw, 4rem);
+  margin-left: 5em;
   color: #fff;
 }
 
@@ -123,7 +124,8 @@ pre {
   border: 0;
   background: transparent;
   color: #eee;
-  font: 0.82rem/1.75 "DM Mono", var(--font-mono);
+  font: 2.5/3 "DM Mono", var(--font-mono);
+  width: 100vw;
 }
 
 .syntax-keyword {
